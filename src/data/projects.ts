@@ -564,7 +564,7 @@ export const projects: Project[] = [
     org: "건국대학교 스마트ICT융합공학과 · 4인 팀",
     role: "기술 파트 (GPT-4o 라벨링 자동화, 인코더 앙상블, 졸업 뒤 재검증) · 기여도 40%",
     summary:
-      "감정 라벨이 붙은 제주어 데이터가 없어 제주어·표준어 병렬 코퍼스에 GPT-4o로 일곱 감정을 붙이는 라벨링을 자동화하고, KR-BERT와 KoELECTRA 인코더 앙상블을 만든 4인 팀 졸업 프로젝트. 졸업 뒤 결과를 다시 검증해 원 분할 test 행의 70%가 train에도 있는 문장이었던 누수와 감정 이름 뒤바뀜을 찾았고, 문장 단위로 다시 나눈 분할에서 같은 재현 코드로 다시 학습하니 앙상블 macro-F1이 원 분할의 0.84에서 0.52로 내려갔음.",
+      "감정 라벨이 붙은 제주어 데이터가 없어 제주어·표준어 병렬 코퍼스에 GPT-4o로 일곱 감정을 붙이는 라벨링을 자동화하고, KR-BERT와 KoELECTRA 인코더 앙상블을 만든 4인 팀 졸업 프로젝트. 졸업 뒤 결과를 다시 검증해, 원 프로젝트와 같은 방식(행 단위 7:1:2)으로 나눈 분할에서 test 행의 70%가 train에도 있는 문장인 누수와 감정 이름 뒤바뀜을 찾았고, 문장 단위로 다시 나눈 분할에서 같은 재현 코드로 다시 학습하니 앙상블 macro-F1이 원 분할의 0.84에서 0.52로 내려갔음.",
     hero: "/projects/jeju-emotion.svg",
     github: "https://github.com/parksungyun0411/jeju-emotion-analysis",
     external: [{ label: "소형 LLM 비교 (jeju-emotion-lora)", url: "/projects/jeju-emotion-lora/" }],
@@ -573,7 +573,7 @@ export const projects: Project[] = [
     featured: true,
     featuredOrder: 4,
     metrics: [
-      { label: "원 분할 test 행 중 train에도 있는 문장", value: "70% (17,914 / 25,462행)" },
+      { label: "행 단위 분할(seed 42) test 행 중 train에도 있는 문장", value: "70% (17,914 / 25,462행)" },
       { label: "라벨링", value: "GPT-4o 자동 라벨 · 7감정" },
       { label: "모델", value: "KR-BERT · KoELECTRA 앙상블" },
       { label: "앙상블 macro-F1 (원 분할 → 문장 단위)", value: "0.84 → 0.52" },
