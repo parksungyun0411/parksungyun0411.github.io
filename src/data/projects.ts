@@ -675,7 +675,7 @@ export const projects: Project[] = [
     body: [
       {
         heading: "구성",
-        text: "C로 Linked List, Stack, Queue를 직접 구현한 자료구조, fork와 pipe로 프로세스 통신을 다룬 시스템 프로그래밍, B+Tree와 Slotted Page를 C++로 구현한 데이터베이스, Java와 C++로 구현한 Prim, Dijkstra, 단절점(Cut Vertex) 알고리즘 과제가 있습니다. 응용통계학과 쪽은 Python(scipy, statsmodels, scikit-learn)으로 상관, 정규성 검정, 회귀를 실습한 통계전산처리와 R로 수행한 회귀분석 텀 프로젝트, 비모수통계, 다변량 자료분석(PCA, 인자, 판별 분석) 과제입니다.",
+        text: "C로 Linked List, Stack, Queue를 직접 구현한 자료구조, fork와 pipe로 프로세스 통신을 다룬 시스템 프로그래밍, B+Tree와 Slotted Page를 C++로 구현한 데이터베이스, Java와 C++로 구현한 Prim, Dijkstra, 단절점(Cut Vertex) 알고리즘 과제가 있습니다. 응용통계학과 쪽은 Python(scipy, statsmodels, TensorFlow)으로 상관, 정규성 검정, 회귀를 실습한 통계전산처리와 R로 수행한 회귀분석 텀 프로젝트, 비모수통계, 다변량 자료분석(인자, 판별 분석) 과제입니다.",
       },
     ],
   },
