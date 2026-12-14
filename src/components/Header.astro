@@ -35,12 +35,15 @@
   function sync() {
     const open = drawer()?.checked ?? false;
     const content = document.querySelector<HTMLElement>(".drawer-content");
+    const skip = document.querySelector<HTMLElement>("[data-skip-link]");
     button()?.setAttribute("aria-expanded", String(open));
     if (open && !desktop.matches) {
       content?.setAttribute("inert", "");
+      skip?.setAttribute("inert", "");
       document.querySelector<HTMLElement>("#sidebar a")?.focus();
     } else {
       content?.removeAttribute("inert");
+      skip?.removeAttribute("inert");
       button()?.focus();
     }
   }
