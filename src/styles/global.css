@@ -1,6 +1,3 @@
-@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap');
-
 html, body {
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
@@ -9,23 +6,18 @@ html, body {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
-.time-line-container > div:last-child .education__time > .education__line {
-    display: none;
+/* Projects tabs: 보이는 패널만 짧게 나타난다 */
+[role="tabpanel"]:not([hidden]) {
+    animation: tab-in 150ms ease-out;
 }
-
-.tab-stack {
-    display: grid;
-    grid-template-areas: "stack";
+@keyframes tab-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
-.tab-stack > [data-tab-content] {
-    grid-area: stack;
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-}
-.tab-stack > [data-tab-content].active {
-    visibility: visible;
-    opacity: 1;
+@media (prefers-reduced-motion: reduce) {
+    [role="tabpanel"]:not([hidden]) {
+        animation: none;
+    }
 }
 
 /* Notes article typography */
@@ -47,7 +39,7 @@ html, body {
     width: 4px;
     height: 1.1em;
     border-radius: 2px;
-    background: var(--accent, #6366f1);
+    background: var(--accent, oklch(var(--bc)));
 }
 .note-prose table {
     display: block;
@@ -65,7 +57,7 @@ html, body {
     text-underline-offset: 3px;
 }
 .note-prose blockquote {
-    border-left-color: var(--accent, #6366f1);
+    border-left-color: var(--accent, oklch(var(--bc)));
 }
 
 /* CV section heading accent */
@@ -75,17 +67,17 @@ html, body {
     font-weight: 700;
     margin-bottom: 0.75rem;
     padding-bottom: 0.5rem;
-    border-bottom: 2px solid hsl(var(--bc) / 0.12);
+    border-bottom: 1px solid oklch(var(--bc) / 0.12);
     position: relative;
 }
 .cv-h::before {
     content: "";
     position: absolute;
     left: 0;
-    bottom: -2px;
+    bottom: -1px;
     width: 2.5rem;
     height: 2px;
-    background: linear-gradient(90deg, #0ea5e9, #10b981, #8b5cf6);
+    background: oklch(var(--bc));
 }
 
 /* CV entry (standard resume rows) */
@@ -100,7 +92,7 @@ html, body {
     opacity: 0.85;
 }
 .cv-bullets li::marker {
-    color: hsl(var(--bc) / 0.4);
+    color: oklch(var(--bc) / 0.4);
 }
 
 /* Print friendly */
@@ -188,17 +180,6 @@ html, body {
     }
     .cv-h::before {
         display: none !important;
-    }
-    .time-line-container {
-        margin-bottom: 6pt !important;
-    }
-    .time-line-container .education__time span:first-child {
-        background: #444 !important;
-        width: 8px !important;
-        height: 8px !important;
-    }
-    .time-line-container .education__line {
-        background: #888 !important;
     }
     h1, h2, h3 {
         page-break-after: avoid;
