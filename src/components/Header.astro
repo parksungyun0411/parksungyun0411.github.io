@@ -27,13 +27,34 @@
 
 <script>
   // 햄버거 label 은 기본으로 키보드가 닿지 않는다: Enter/Space 로 열고, Esc 로 닫는다.
+  // 열려 있는 동안 본문은 inert 로 막고 포커스를 메뉴로 옮기며, 닫히면 햄버거로 돌려준다.
   const drawer = () => document.getElementById("my-drawer") as HTMLInputElement | null;
   const button = () => document.querySelector<HTMLElement>("[data-drawer-button]");
+  const desktop = window.matchMedia("(min-width: 1024px)");
 
-  document.addEventListener("change", (e) => {
-    if ((e.target as HTMLElement)?.id === "my-drawer") {
-      button()?.setAttribute("aria-expanded", String(drawer()?.checked ?? false));
+  function sync() {
+    const open = drawer()?.checked ?? false;
+    const content = document.querySelector<HTMLElement>(".drawer-content");
+    button()?.setAttribute("aria-expanded", String(open));
+    if (open && !desktop.matches) {
+      content?.setAttribute("inert", "");
+      document.querySelector<HTMLElement>("#sidebar a")?.focus();
+    } else {
+      content?.removeAttribute("inert");
+      button()?.focus();
     }
+  }
+
+  function setOpen(open: boolean) {
+    const toggle = drawer();
+    if (!toggle || toggle.checked === open) return;
+    toggle.checked = open;
+    toggle.dispatchEvent(new Event("change", { bubbles: true }));
+  }
+
+  // 체크박스 변화(햄버거·오버레이 클릭 포함)는 모두 여기로 모인다.
+  document.addEventListener("change", (e) => {
+    if ((e.target as HTMLElement)?.id === "my-drawer") sync();
   });
 
   document.addEventListener("keydown", (e) => {
@@ -42,12 +63,14 @@
     const target = e.target as HTMLElement | null;
     if (target?.hasAttribute("data-drawer-button") && (e.key === "Enter" || e.key === " ")) {
       e.preventDefault();
-      toggle.checked = !toggle.checked;
-      toggle.dispatchEvent(new Event("change", { bubbles: true }));
+      setOpen(!toggle.checked);
     } else if (e.key === "Escape" && toggle.checked) {
-      toggle.checked = false;
-      toggle.dispatchEvent(new Event("change", { bubbles: true }));
-      button()?.focus();
+      setOpen(false);
     }
+  });
+
+  // 열린 채로 데스크톱 폭이 되면(사이드바 고정) 닫아서 본문 inert 를 풀어 준다.
+  desktop.addEventListener("change", () => {
+    if (desktop.matches) setOpen(false);
   });
 </script>
