@@ -1,33 +1,30 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HorizontalCard from "../components/HorizontalCard.astro";
-import { featuredProjects, projects } from "../data/projects";
+import { featuredProjects } from "../data/projects";
 import { getCollection } from "astro:content";
 
 const latestNotes = (await getCollection("notes"))
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
   .slice(0, 3);
-const accentOf = (slug?: string) =>
-  projects.find((p) => p.slug === slug)?.color ?? "#2563eb";
 ---
 
 <BaseLayout sideBarActiveItemID="home">
   <div class="pb-12 mt-5">
     <h1 class="text-4xl md:text-5xl font-bold tracking-tight">박성윤 <span class="font-medium text-base-content/50">Park Sungyun</span></h1>
-    <div class="text-3xl py-3 font-bold break-keep">데이터가 들어와서 쓰이기까지의 길을 만들고, 그 길이 어디서 끊기는지 먼저 찾습니다.</div>
-    <div class="py-2">
-      <p class="text-lg">
-        데이콘 운영·개발 파트에서 AI 해커톤 플랫폼의 <b>평가 설정 재설계</b>를 기획하고 구현해 운영에 반영했고, 플랫폼 전반의 주간 QA를 합니다.<br />
-        공공기관 납품 교통사고 위험 예측 플랫폼은 <b>인수 후 운영·유지보수</b>를 맡아,<br />
+    <p class="mt-3 text-xl md:text-2xl font-semibold text-base-content/80 break-keep max-w-[32ch]">데이터가 들어와서 쓰이기까지의 길을 만들고, 그 길이 어디서 끊기는지 먼저 찾습니다.</p>
+    <div class="mt-5">
+      <p class="text-lg max-w-[62ch] leading-relaxed break-keep">
+        데이콘 운영·개발 파트에서 AI 해커톤 플랫폼의 <b>평가 설정 재설계</b>를 기획하고 구현해 운영에 반영했고, 플랫폼 전반의 주간 QA를 합니다.
+        공공기관 납품 교통사고 위험 예측 플랫폼은 <b>인수 후 운영·유지보수</b>를 맡아,
         화면마다 다른 검사를 보이던 문제를 고친 v9.4.0 배포본을 만들었습니다.
       </p>
     </div>
     <div class="mt-8 flex flex-wrap gap-3">
-      <a class="btn btn-outline" href="/projects">Projects</a>
-      <a class="btn btn-outline" href="/notes">Notes</a>
+      <a class="btn btn-primary" href="/projects">Projects</a>
       <a class="btn btn-outline" href="/cv">CV</a>
       <a
-        class="btn btn-outline gap-1"
+        class="btn btn-ghost gap-1"
         href="https://github.com/parksungyun0411"
         target="_blank"
         rel="noopener noreferrer"
@@ -41,8 +38,7 @@ const accentOf = (slug?: string) =>
   </div>
 
   <div>
-    <h2 class="text-3xl w-full font-bold mb-2">대표 프로젝트</h2>
-    <p class="text-sm opacity-70 mb-5">카드를 누르면 프로젝트 상세 페이지로 이동합니다.</p>
+    <h2 class="text-3xl w-full font-bold mb-5">대표 프로젝트</h2>
   </div>
 
   <div class="grid gap-4">
@@ -53,8 +49,11 @@ const accentOf = (slug?: string) =>
           desc={p.summary}
           url={`/projects/${p.slug}/`}
           badge={p.badge}
+          period={p.period}
+          result={p.result}
+          stack={p.stack}
           hero={p.hero}
-          color={p.color}
+          variant="featured"
         />
       ))
     }
@@ -74,18 +73,12 @@ const accentOf = (slug?: string) =>
         latestNotes.map((note) => (
           <a
             href={`/notes/${note.slug}/`}
-            class="group relative block overflow-hidden rounded-lg border border-base-300 bg-base-100 p-4 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.2)]"
-            style={`--accent:${accentOf(note.data.project)};`}
+            class="group relative block rounded-box border border-base-300 bg-base-100 p-4 pr-10 transition duration-100 hover:border-base-content/30 active:scale-[0.99] motion-reduce:transition-none motion-reduce:transform-none"
           >
+            <div class="text-xs font-mono text-base-content/60 mb-1 uppercase tracking-wide">{note.data.topic}</div>
+            <h3 class="font-semibold leading-snug">{note.data.title}</h3>
             <span
-              class="pointer-events-none absolute inset-y-0 left-0 w-[3px] opacity-70"
-              style="background:var(--accent);"
-              aria-hidden="true"
-            />
-            <div class="text-xs font-mono opacity-60 mb-1 uppercase tracking-wide">{note.data.topic}</div>
-            <div class="font-semibold leading-snug">{note.data.title}</div>
-            <span
-              class="pointer-events-none absolute right-4 top-4 text-base-content/40 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+              class="pointer-events-none absolute right-4 top-4 text-base-content/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-base-content/70 motion-reduce:transition-none"
               aria-hidden="true"
             >
               →

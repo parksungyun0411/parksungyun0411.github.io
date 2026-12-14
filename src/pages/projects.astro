@@ -21,16 +21,18 @@ const grouped = {
   description="박성윤의 프로젝트 모음: 업무 프로젝트, 개인 프로젝트, 학부 프로젝트."
   sideBarActiveItemID="projects"
 >
-  <div>
-    <h1 class="text-3xl w-full font-bold mb-2">Projects</h1>
-    <p class="text-sm opacity-70 mb-5">카드를 누르면 프로젝트 상세 페이지로 이동합니다.</p>
-  </div>
+  <h1 class="text-3xl w-full font-bold mb-5">Projects</h1>
 
-  <div role="tablist" class="tabs tabs-bordered tabs-lg mb-6 text-base md:text-lg font-semibold">
+  <div role="tablist" aria-label="프로젝트 분류" class="tabs tabs-bordered tabs-lg mb-6 text-base md:text-lg font-semibold" data-tabs>
     {
       tabs.map((t, i) => (
         <button
+          type="button"
           role="tab"
+          id={`tab-${t.id}`}
+          aria-controls={`panel-${t.id}`}
+          aria-selected={i === 0 ? "true" : "false"}
+          tabindex={i === 0 ? "0" : "-1"}
           class={`tab${i === 0 ? " tab-active" : ""}`}
           data-tab={t.id}
         >
@@ -40,39 +42,90 @@ const grouped = {
     }
   </div>
 
-  <div class="tab-stack">
-    {
-      tabs.map((t, i) => (
-        <section data-tab-content={t.id} class={i === 0 ? "active" : ""}>
-          <div class="grid gap-4">
-            {grouped[t.id as keyof typeof grouped].map((p) => (
-              <HorizontalCard
-                title={p.title}
-                desc={p.summary}
-                url={`/projects/${p.slug}/`}
-                badge={p.badge}
-                hero={p.hero}
-                color={p.color}
-              />
-            ))}
-          </div>
-        </section>
-      ))
-    }
-  </div>
+  {
+    tabs.map((t, i) => (
+      <section
+        role="tabpanel"
+        id={`panel-${t.id}`}
+        aria-labelledby={`tab-${t.id}`}
+        tabindex="0"
+        hidden={i !== 0}
+        data-tab-content={t.id}
+      >
+        <div class="grid gap-4">
+          {grouped[t.id as keyof typeof grouped].map((p) => (
+            <HorizontalCard
+              title={p.title}
+              desc={p.summary}
+              url={`/projects/${p.slug}/`}
+              badge={p.badge}
+              period={p.period}
+              result={p.result}
+              stack={p.stack}
+              variant="row"
+              headingLevel={2}
+            />
+          ))}
+        </div>
+      </section>
+    ))
+  }
 
-  <script is:inline>
-    document.querySelectorAll('[data-tab]').forEach((btn) => {
-      btn.addEventListener('click', (e) => {
-        e.preventDefault();
-        const target = btn.dataset.tab;
-        document.querySelectorAll('[data-tab]').forEach((b) => {
-          b.classList.toggle('tab-active', b === btn);
-        });
-        document.querySelectorAll('[data-tab-content]').forEach((c) => {
-          c.classList.toggle('active', c.dataset.tabContent === target);
-        });
+  <script>
+    // 탭: 숨은 패널은 hidden 으로 빼서 높이·이미지 로드를 없애고, 주소의 #work · #personal · #academic 과 맞춘다.
+    const ids = ["work", "personal", "academic"];
+    const fromHash = () => {
+      const id = location.hash.slice(1);
+      return ids.includes(id) ? id : null;
+    };
+
+    function select(id: string, focus = false) {
+      document.querySelectorAll<HTMLElement>("[data-tab]").forEach((tab) => {
+        const on = tab.dataset.tab === id;
+        tab.classList.toggle("tab-active", on);
+        tab.setAttribute("aria-selected", String(on));
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
       });
+      document.querySelectorAll<HTMLElement>("[data-tab-content]").forEach((panel) => {
+        panel.hidden = panel.dataset.tabContent !== id;
+      });
+    }
+
+    function open(id: string, focus = false) {
+      select(id, focus);
+      history.replaceState(history.state, "", `#${id}`);
+    }
+
+    document.addEventListener("astro:page-load", () => {
+      const list = document.querySelector<HTMLElement>("[data-tabs]");
+      if (!list) return;
+      select(fromHash() ?? "work");
+
+      list.addEventListener("click", (e) => {
+        const tab = (e.target as HTMLElement).closest<HTMLElement>("[data-tab]");
+        if (tab?.dataset.tab) open(tab.dataset.tab);
+      });
+
+      list.addEventListener("keydown", (e) => {
+        const tabs = [...list.querySelectorAll<HTMLElement>("[data-tab]")];
+        const i = tabs.indexOf(document.activeElement as HTMLElement);
+        if (i < 0) return;
+        const next = ({
+          ArrowRight: (i + 1) % tabs.length,
+          ArrowLeft: (i - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        } as Record<string, number>)[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        open(tabs[next].dataset.tab!, true);
+      });
+    });
+
+    window.addEventListener("hashchange", () => {
+      const id = fromHash();
+      if (id && document.querySelector("[data-tabs]")) select(id);
     });
   </script>
 </BaseLayout>
