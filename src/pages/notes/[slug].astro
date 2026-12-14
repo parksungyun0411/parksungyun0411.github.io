@@ -12,7 +12,7 @@ const { note } = Astro.props;
 const { Content } = await note.render();
 
 const related = projects.find((p) => p.slug === note.data.project);
-const accent = related?.color ?? "#6366f1";
+const accent = related?.color ?? "oklch(var(--bc))";
 const fmt = (d: Date) =>
   `${d.getFullYear()}.${String(d.getMonth() + 1).padStart(2, "0")}.${String(d.getDate()).padStart(2, "0")}`;
 ---
@@ -27,7 +27,7 @@ const fmt = (d: Date) =>
   </div>
 
   <header
-    class="relative overflow-hidden rounded-2xl border border-base-300 bg-base-100 mb-8"
+    class="relative overflow-hidden rounded-box border border-base-300 bg-base-100 mb-8"
     style={`--accent:${accent};`}
   >
     <span class="absolute inset-x-0 top-0 h-[4px]" style="background:var(--accent);" aria-hidden="true"></span>
@@ -60,19 +60,13 @@ const fmt = (d: Date) =>
     related && (
       <a
         href={`/projects/${related.slug}/`}
-        class="group relative block overflow-hidden rounded-xl border border-base-300 bg-base-100 p-5 mb-8 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.2)]"
-        style={`--accent:${accent};`}
+        class="group relative block rounded-box border border-base-300 bg-base-100 p-5 pr-10 mb-8 transition duration-100 hover:border-base-content/30 active:scale-[0.99] motion-reduce:transition-none motion-reduce:transform-none"
       >
-        <span
-          class="pointer-events-none absolute inset-y-0 left-0 w-[3px]"
-          style="background:var(--accent);"
-          aria-hidden="true"
-        />
         <div class="text-xs font-mono opacity-60 mb-1 uppercase tracking-wide">관련 프로젝트</div>
         <div class="font-bold">{related.title}</div>
         <p class="mt-1 text-sm opacity-70 leading-relaxed">{related.summary}</p>
         <span
-          class="pointer-events-none absolute right-4 top-4 text-base-content/40 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+          class="pointer-events-none absolute right-4 top-4 text-base-content/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-base-content/70 motion-reduce:transition-none"
           aria-hidden="true"
         >
           →

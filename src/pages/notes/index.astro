@@ -29,18 +29,11 @@ const fmt = (d: Date) =>
     {
       notes.map((note) => {
         const related = projectOf(note.data.project);
-        const accent = related?.color ?? "#6366f1";
         return (
           <a
             href={`/notes/${note.slug}/`}
-            class="group relative block overflow-hidden rounded-xl border border-base-300 bg-base-100 p-5 md:p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-primary/40 hover:shadow-[0_10px_28px_-14px_rgba(0,0,0,0.2)] active:translate-y-0"
-            style={`--accent:${accent};`}
+            class="group relative block rounded-box border border-base-300 bg-base-100 p-5 pr-10 md:p-6 md:pr-12 transition duration-100 hover:border-base-content/30 active:scale-[0.99] motion-reduce:transition-none motion-reduce:transform-none"
           >
-            <span
-              class="pointer-events-none absolute inset-y-0 left-0 w-[3px] opacity-70 transition-opacity duration-200 group-hover:opacity-100"
-              style="background:var(--accent);"
-              aria-hidden="true"
-            />
             <div class="flex items-center gap-2 text-xs font-mono opacity-70 mb-2 tracking-wide">
               <span class="uppercase">{note.data.topic}</span>
               <span aria-hidden="true">·</span>
@@ -57,7 +50,7 @@ const fmt = (d: Date) =>
               )}
             </div>
             <span
-              class="pointer-events-none absolute right-4 top-4 text-base-content/40 opacity-0 transition-all duration-200 group-hover:translate-x-0.5 group-hover:opacity-100"
+              class="pointer-events-none absolute right-4 top-5 md:top-6 text-base-content/40 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-base-content/70 motion-reduce:transition-none"
               aria-hidden="true"
             >
               →
