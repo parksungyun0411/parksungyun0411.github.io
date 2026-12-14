@@ -25,8 +25,10 @@ export interface Project {
   body: { heading: string; text: string }[];
   /** 저장소 리포트·문서에 근거한 핵심 수치. 상세 페이지 스탯 그리드로 표시 */
   metrics?: ProjectMetric[];
-  /** 아키텍처 다이어그램. 상세 페이지에 이미지로 표시 */
-  architecture?: { image: string; alt: string; note?: string };
+  /** 아키텍처 다이어그램. 상세 페이지에 이미지로 표시 (width·height 는 원본 픽셀, 레이아웃 밀림 방지) */
+  architecture?: { image: string; width: number; height: number; alt: string; note?: string };
+  /** 실물 화면 캡처. 상세 페이지 본문 뒤에 표시 (카드 썸네일은 hero) */
+  screenshot?: { image: string; width: number; height: number };
   /** 카드·상세 강조색 */
   color?: string;
   featured?: boolean;
@@ -224,7 +226,8 @@ export const projects: Project[] = [
     org: "개인 프로젝트 · 공개 데이터 (allganize/RAG-Evaluation-Dataset-KO)",
     summary:
       "공개 한국어 RAG 리더보드의 순위가 질문 수에 따라 얼마나 흔들리는지 부트스트랩 10,000회로 측정하고, 역전 확률과 필요한 질문 수를 계산하는 계산기를 만든 프로젝트. 데이콘에서 ELO 순위를 몇 매치부터 믿을 수 있는지 계산한 뒤 남은 질문에서 출발.",
-    hero: "/projects/rag-eval-harness-demo.png",
+    hero: "/projects/rag-eval-harness-thumb.webp",
+    screenshot: { image: "/projects/rag-eval-harness-demo.png", width: 1280, height: 2300 },
     github: "https://github.com/parksungyun0411/rag-eval-harness",
     color: "#0891b2",
     stack: ["Python", "NumPy", "SciPy", "Matplotlib", "FastAPI", "JavaScript", "pytest", "Ruff", "GitHub Actions"],
@@ -240,6 +243,8 @@ export const projects: Project[] = [
     ],
     architecture: {
       image: "/projects/rag-eval-harness-arch.png",
+      width: 1500,
+      height: 876,
       alt: "rag-eval-harness 아키텍처: 공개 데이터 로더, 부트스트랩·정확해·정규 근사·도메인별 분석, 리포트와 정적 웹 화면, 재사용 평가 구성 요소",
       note: "공개 데이터 로더 → 부트스트랩·정확해·정규 근사·도메인별 분석 → 리포트와 정적 웹 화면",
     },
@@ -283,6 +288,8 @@ export const projects: Project[] = [
     ],
     architecture: {
       image: "/projects/airgap-egress-audit-arch.png",
+      width: 1500,
+      height: 933,
       alt: "airgap-egress-audit 구성: 반입 전 준비, egress 기본 거부 네임스페이스, 노드 네트워크 네임스페이스의 tcpdump와 CoreDNS 로그, 분석기와 회귀 게이트",
       note: "반입 전 준비 → egress 기본 거부 네임스페이스 → 노드의 tcpdump·CoreDNS 로그 → 분석기와 회귀 게이트",
     },
@@ -327,6 +334,8 @@ export const projects: Project[] = [
     ],
     architecture: {
       image: "/projects/k-mcp-qa-arch.png",
+      width: 1500,
+      height: 1118,
       alt: "k-mcp-qa 시험 구성: 대상 고정, 서버별 격리 실행, 원문 stdio 클라이언트와 입력 프로브, 기존 도구 연동, 출처 판별과 리포트",
       note: "대상 고정 → 서버별 격리 실행 → 원문 stdio 클라이언트와 입력 프로브 → 출처 판별과 리포트",
     },
@@ -410,6 +419,8 @@ export const projects: Project[] = [
     stack: ["Python", "Kiwi + BM25", "sentence-transformers", "KURE-v1 · bge-m3", "bge-reranker-v2-m3", "RRF", "OpenSearch (미실행)", "rag-eval-harness", "pytest"],
     architecture: {
       image: "/projects/minwon-rag-arch.png",
+      width: 2000,
+      height: 1280,
       alt: "minwon-rag 아키텍처: 수집, 시점 분할과 인용 법령 라벨, 검색 설정 7종, rag-eval-harness 평가",
       note: "수집기가 민원을 받아 시점으로 나누고, 기관 답변의 인용 법령으로 관련성 라벨을 만든 뒤, 검색 설정 7종을 같은 골든셋으로 rag-eval-harness에 넘깁니다.",
     },
@@ -452,6 +463,8 @@ export const projects: Project[] = [
     stack: ["Python", "LangGraph", "MCP Python SDK", "SQLite checkpointer", "HTTPX", "Starlette", "Anthropic SDK", "pytest"],
     architecture: {
       image: "/projects/vendor-check-agent-arch.png",
+      width: 2040,
+      height: 1630,
       alt: "vendor-check-agent 아키텍처: 실험 러너, 대조군 파이프라인과 LangGraph 에이전트, 공유 복구 전략, MCP 서버, 실패 주입 프록시, 기관 API 클라이언트",
       note: "두 시스템은 같은 MCP 툴과 같은 복구 코드를 씁니다. 동명 법인 확인 단계를 대조군에도 똑같이 준 조건을 함께 돌려, 그 조건에서의 차이를 그래프 구조의 효과로 봅니다. 실패 주입 프록시는 툴과 기관 API 사이에 끼웁니다.",
     },
@@ -539,6 +552,8 @@ export const projects: Project[] = [
     ],
     architecture: {
       image: "/projects/cpu-sllm-k8s-arch.png",
+      width: 2040,
+      height: 1305,
       alt: "cpu-sllm-k8s 빌드·배포·측정 흐름: 모델 내장 이미지, ECR(배포 예정), Helm 배포, k6 부하, Prometheus와 kubectl 수집, 리포트",
       note: "그림은 EKS 배포를 기준으로 그린 설계이고, EKS는 배포 예정입니다. 측정은 같은 Dockerfile로 빌드한 이미지를 kind load로 노드에 넣고 같은 차트로 배포한 뒤, k6 부하와 Prometheus·kubectl 수집기를 시간축으로 합쳐 리포트로 만들었습니다.",
     },

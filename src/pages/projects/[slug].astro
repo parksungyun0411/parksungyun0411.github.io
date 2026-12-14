@@ -12,8 +12,7 @@ const relatedNotes = (await getCollection("notes"))
   .filter((n) => n.data.project === project.slug)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const accent = project.color ?? "oklch(var(--bc))";
-// 장식 SVG 는 카드 썸네일용이라 상세에서는 그리지 않고, 실물 이미지(데모 화면 등)만 본문 뒤에 보여 준다.
-const heroImage = project.hero && !project.hero.endsWith(".svg") ? project.hero : undefined;
+// hero(장식 SVG·카드 썸네일)는 상세에서 그리지 않는다. 실물 화면 캡처는 screenshot 으로 본문 뒤에 보여 준다.
 const categoryLabel: Record<string, string> = {
   work: "Work",
   personal: "Personal",
@@ -68,9 +67,11 @@ const categoryLabel: Record<string, string> = {
         <img
           src={project.architecture.image}
           alt={project.architecture.alt}
-          loading="lazy"
+          width={project.architecture.width}
+          height={project.architecture.height}
+          loading="eager"
           decoding="async"
-          class="w-full rounded-box border border-base-300"
+          class="w-full h-auto rounded-box border border-base-300"
         />
         {project.architecture.note && (
           <figcaption class="text-sm text-base-content/70 mt-2">{project.architecture.note}</figcaption>
@@ -91,14 +92,16 @@ const categoryLabel: Record<string, string> = {
   </div>
 
   {
-    heroImage && (
+    project.screenshot && (
       <figure class="mb-8">
         <img
-          src={heroImage}
+          src={project.screenshot.image}
           alt={`${project.title} 데모 화면`}
+          width={project.screenshot.width}
+          height={project.screenshot.height}
           loading="lazy"
           decoding="async"
-          class="w-full rounded-box border border-base-300"
+          class="w-full h-auto rounded-box border border-base-300"
         />
         <figcaption class="text-sm text-base-content/70 mt-2">데모 화면</figcaption>
       </figure>
