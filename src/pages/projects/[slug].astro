@@ -109,9 +109,9 @@ const categoryLabel: Record<string, string> = {
     project.metrics && project.metrics.length > 0 && (
       <div class="mb-8">
         <h2 class="text-xl font-bold mb-3">핵심 수치</h2>
-        <div class="grid grid-cols-[repeat(auto-fit,minmax(12rem,1fr))] gap-3">
+        <div class="flex flex-wrap gap-3">
           {project.metrics.map((m) => (
-            <div class="rounded-box border border-base-300 p-3">
+            <div class="grow basis-48 rounded-box border border-base-300 p-3">
               <div class="text-base-content/60 text-xs mb-1">{m.label}</div>
               <div class="font-mono font-semibold">{m.value}</div>
             </div>

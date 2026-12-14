@@ -2,6 +2,12 @@ html, body {
     font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, 'Helvetica Neue', 'Segoe UI', 'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
 }
 
+/* 한국어 단어 중간에서 줄이 끊기지 않게: 어절 단위로 넘기고, 긴 영문·URL 만 끊는다 */
+main {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+}
+
 .font-mono {
     font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
