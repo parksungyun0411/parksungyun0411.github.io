@@ -7,18 +7,20 @@ const tabs = [
   { id: "work", label: "Work" },
   { id: "personal", label: "Personal" },
   { id: "academic", label: "Academic" },
+  { id: "games", label: "Games" },
 ] as const;
 
 const grouped = {
   work: projects.filter((p) => p.category === "work"),
   personal: projects.filter((p) => p.category === "personal"),
   academic: projects.filter((p) => p.category === "academic"),
+  games: projects.filter((p) => p.category === "games"),
 };
 ---
 
 <BaseLayout
   title="Projects · 박성윤"
-  description="박성윤의 프로젝트 모음: 업무 프로젝트, 개인 프로젝트, 학부 프로젝트."
+  description="박성윤의 프로젝트 모음: 업무 프로젝트, 개인 프로젝트, 학부 프로젝트, 작은 게임."
   sideBarActiveItemID="projects"
 >
   <h1 class="text-3xl w-full font-bold mb-5">Projects</h1>
@@ -33,7 +35,7 @@ const grouped = {
           aria-controls={`panel-${t.id}`}
           aria-selected={i === 0 ? "true" : "false"}
           tabindex={i === 0 ? "0" : "-1"}
-          class={`tab${i === 0 ? " tab-active" : ""}`}
+          class={`tab px-1 text-base md:px-5 md:text-lg${i === 0 ? " tab-active" : ""}`}
           data-tab={t.id}
         >
           {t.label}
@@ -54,17 +56,30 @@ const grouped = {
       >
         <div class="grid gap-4">
           {grouped[t.id as keyof typeof grouped].map((p) => (
-            <HorizontalCard
-              title={p.title}
-              desc={p.summary}
-              url={`/projects/${p.slug}/`}
-              badge={p.badge}
-              period={p.period}
-              result={p.result}
-              stack={p.stack}
-              variant="row"
-              headingLevel={2}
-            />
+            <div>
+              <HorizontalCard
+                title={p.title}
+                desc={p.summary}
+                url={`/projects/${p.slug}/`}
+                badge={p.badge}
+                period={p.period}
+                result={p.result}
+                stack={p.stack}
+                variant="row"
+                headingLevel={2}
+              />
+              {p.play && (
+                <a
+                  href={p.play}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`플레이: ${p.title}`}
+                  class="btn btn-primary btn-sm md:btn-md mt-2 mb-2"
+                >
+                  플레이 →
+                </a>
+              )}
+            </div>
           ))}
         </div>
       </section>
@@ -72,8 +87,8 @@ const grouped = {
   }
 
   <script>
-    // 탭: 숨은 패널은 hidden 으로 빼서 높이·이미지 로드를 없애고, 주소의 #work · #personal · #academic 과 맞춘다.
-    const ids = ["work", "personal", "academic"];
+    // 탭: 숨은 패널은 hidden 으로 빼서 높이·이미지 로드를 없애고, 주소의 #work · #personal · #academic · #games 와 맞춘다.
+    const ids = ["work", "personal", "academic", "games"];
     const fromHash = () => {
       const id = location.hash.slice(1);
       return ids.includes(id) ? id : null;

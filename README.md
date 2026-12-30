@@ -12,8 +12,8 @@
 | 경로 | 설명 |
 | --- | --- |
 | `/` | Home — 인사말, 대표 프로젝트 4장, 최근 기술 노트 |
-| `/projects/` | Projects — Work / Personal / Academic 3개 탭 |
-| `/projects/<slug>/` | 프로젝트 상세 — 기간·역할·소속, 배경/접근/결과, 아키텍처 다이어그램, 핵심 수치, 기술 스택, GitHub 링크 |
+| `/projects/` | Projects — Work / Personal / Academic / Games 4개 탭 |
+| `/projects/<slug>/` | 프로젝트 상세 — 기간·역할·소속, 배경/접근/결과, 아키텍처 다이어그램, 핵심 수치, 기술 스택, GitHub 링크 (게임은 플레이 버튼) |
 | `/notes/` | Notes — 프로젝트에서 내린 판단을 문제, 선택지, 고른 이유, 남은 한계의 순서로 정리한 기술 노트 |
 | `/notes/<slug>/` | 노트 본문 — 마크다운 아티클, 태그, 관련 프로젝트 링크 |
 | `/cv/` | CV — Summary, Skills, Work Experience, Featured Projects, Education, Certifications & Languages, Activities (인쇄 친화 CSS 포함) |
