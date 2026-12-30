@@ -619,18 +619,19 @@ export const projects: Project[] = [
     title: "한국어 글자 기준 LLM 서빙 처리량",
     category: "personal",
     badge: "2026 · 개인",
-    result: "모델 3종 측정 완료",
+    result: "모델 5종 측정 완료",
     period: "2026.10 – 2026.12",
     org: "개인 프로젝트 · 공개 데이터 (국민권익위원회 민원정책 질의응답 · KLUE MRC · Chatbot_data) · 무료 Kaggle T4",
     summary:
-      "같은 한국어 글이라도 모델의 토크나이저에 따라 토큰 수가 달라, vLLM 처리량을 tokens/s 대신 글자/s와 100만 자당 GPU 시간으로 다시 잰 프로젝트. T4 한 장에 들어가는 모델 3종을 재니 RAG형 부하의 동시성 4·16·64에서 Qwen3-4B와 Midm-2.0-Mini의 tokens/s는 거의 같았지만(차이 2~4%) 글자/s는 Midm-2.0-Mini가 약 1.5배였음. 7~8B 모델 2종은 토큰 수만 세고 서빙은 재지 않음.",
+      "같은 한국어 글이라도 모델의 토크나이저에 따라 토큰 수가 달라, vLLM 처리량을 tokens/s 대신 글자/s와 100만 자당 GPU 시간으로 다시 잰 프로젝트. T4 한 장에 들어가는 모델 3종을 재니 RAG형 부하의 동시성 4·16·64에서 Qwen3-4B와 Midm-2.0-Mini의 tokens/s는 거의 같았지만(차이 2~4%) 글자/s는 Midm-2.0-Mini가 약 1.5배였음. T4 두 장에 나눠 띄운 7~8B 모델 2종에서는 A.X-4.0-Light가 kanana-1.5-8b보다 tokens/s는 1.8배, 글자/s는 2.5배였음(RAG형, 동시성 64).",
     github: "https://github.com/parksungyun0411/ko-char-throughput",
     color: "#be123c",
     stack: ["Python", "vLLM", "Transformers (토크나이저)", "HTTPX", "GitHub Actions", "pytest"],
     metrics: [
-      { label: "민원 답변 1,000자당 토큰", value: "Midm 435 · kanana-2.1b 605 · Qwen3 669" },
-      { label: "RAG형 글자/s (동시성 64)", value: "kanana-2.1b 109.4 · Midm 85.2 · Qwen3 57.6" },
-      { label: "100만 자당 GPU 시간 (RAG형)", value: "kanana-2.1b 2.54 · Midm 3.26 · Qwen3 4.82" },
+      { label: "민원 답변 1,000자당 토큰", value: "A.X 428 · Midm 435 · kanana 2종 605 · Qwen3 669" },
+      { label: "RAG형 글자/s (T4 한 장, 동시성 64)", value: "kanana-2.1b 109.4 · Midm 85.2 · Qwen3 57.6" },
+      { label: "RAG형 글자/s (T4 두 장, 동시성 64)", value: "A.X 313.6 · kanana-8b 126.3" },
+      { label: "100만 자당 GPU 시간 (RAG형, 장수를 곱한 값)", value: "A.X 1.77 · kanana-2.1b 2.54 · Midm 3.26 · kanana-8b 4.40 · Qwen3 4.82" },
       { label: "부하", value: "분류·RAG·요약 × 반복 3회" },
     ],
     body: [
@@ -648,11 +649,11 @@ export const projects: Project[] = [
       },
       {
         heading: "결과",
-        text: "RAG형 부하의 동시성 4·16·64에서 Qwen3-4B와 Midm-2.0-Mini의 tokens/s 차이는 2~4%였고, 동시성 4와 16에서는 반복 3회의 범위가 겹쳤습니다. 같은 조건에서 글자/s는 Midm-2.0-Mini가 약 1.5배였습니다. 동시성 1에서는 Midm-2.0-Mini가 tokens/s와 글자/s 모두 높았습니다. 동시성 64에서 글자를 가장 빨리 낸 모델은 세 부하 모두 kanana-1.5-2.1b였습니다. 분류형은 tokens/s와 글자/s의 순위가 같았고 Midm-2.0-Mini가 가장 느렸습니다. 이 모델은 채팅 템플릿이 요청마다 기본 시스템 프롬프트를 넣어 본문 300자 요청의 입력이 636토큰입니다(Qwen3-4B는 218토큰). RAG형에서 p95 TTFT 1초를 지킨 모델은 없었고, 동시 요청이 하나일 때도 1.37~2.61초였습니다. 동시성 64의 RAG형 p95 TTFT는 160~290초라, 그때의 글자/s는 실제로 쓸 수 있는 조건이 아니라 최대 처리량으로 읽어야 합니다.",
+        text: "T4 한 장에서는 RAG형 부하의 동시성 4·16·64에서 Qwen3-4B와 Midm-2.0-Mini의 tokens/s 차이는 2~4%였고, 동시성 4와 16에서는 반복 3회의 범위가 겹쳤습니다. 같은 조건에서 글자/s는 Midm-2.0-Mini가 약 1.5배였습니다. 동시성 1에서는 Midm-2.0-Mini가 tokens/s와 글자/s 모두 높았습니다. 동시성 64에서 글자를 가장 빨리 낸 모델은 세 부하 모두 kanana-1.5-2.1b였습니다(T4 한 장). 분류형은 tokens/s와 글자/s의 순위가 같았고 Midm-2.0-Mini가 가장 느렸습니다. 이 모델은 채팅 템플릿이 요청마다 기본 시스템 프롬프트를 넣어 본문 300자 요청의 입력이 636토큰입니다(Qwen3-4B는 218토큰). T4 두 장에 나눠 띄운 모델에서는 차이가 더 벌어져, RAG형 동시성 64에서 A.X-4.0-Light가 kanana-1.5-8b보다 tokens/s는 1.8배, 글자/s는 2.5배였습니다. T4 한 장으로 RAG형 p95 TTFT 1초를 지킨 모델은 없었고, 동시 요청이 하나일 때도 1.37~2.61초였습니다. 두 장에서는 A.X-4.0-Light가 동시 요청이 하나일 때만 0.79초로 지켰습니다. 동시성 64의 RAG형 p95 TTFT는 46~290초라, 그때의 글자/s는 실제로 쓸 수 있는 조건이 아니라 최대 처리량으로 읽어야 합니다.",
       },
       {
         heading: "상태와 한계",
-        text: "kanana-1.5-8b와 A.X-4.0-Light는 T4 두 장이 필요해 토큰 수만 셌고, 서빙 처리량은 재지 않았습니다. 글자/s는 tokens/s를 민원 답변의 글자 비율로 환산한 값이며 답변 품질은 평가하지 않았습니다. 두 모델 서버를 GPU 한 장씩 나눠 동시에 띄웠기 때문에 CPU는 함께 썼습니다. T4와 vLLM 0.30.0, fp16에서만 쟀으므로 다른 GPU나 양자화 모델에서는 순위가 다를 수 있습니다.",
+        text: "T4 한 장 구성(2026-10-28)과 두 장 구성(2026-12-29)은 두 달 간격으로 쟀고 transformers 등 일부 패키지 버전이 다릅니다. GPU 장수도 달라 두 구성의 tokens/s와 글자/s는 서로 비교하지 않습니다. 글자/s는 tokens/s를 민원 답변의 글자 비율로 환산한 값이며 답변 품질은 평가하지 않았습니다. 특히 kanana-1.5-8b가 RAG형에서 실제로 만든 글은 토큰당 0.89자로, 환산에 쓴 1.65자의 절반쯤이었습니다. T4 한 장 구성에서는 두 모델 서버를 GPU 한 장씩 나눠 동시에 띄웠기 때문에 CPU는 함께 썼습니다. T4와 vLLM 0.30.0, fp16에서만 쟀으므로 다른 GPU나 양자화 모델에서는 순위가 다를 수 있습니다.",
       },
     ],
   },
@@ -706,12 +707,12 @@ export const projects: Project[] = [
     period: "2026.10 – 2026.12",
     org: "개인 프로젝트 · 만들어 넣은 샘플 영수증",
     summary:
-      "일본 여행에서 받은 영수증을 품목별로 정리하고 일행과 정산하는 PWA. 한 번 접속한 뒤에는 오프라인에서도 기록을 보고 고칠 수 있음. 파서, 정산, API 등을 확인하는 테스트 266개가 있음. 지금까지는 샘플 데이터로만 확인했고, 실제 영수증 인식률은 아직 재지 않음.",
+      "일본 여행에서 받은 영수증을 품목별로 정리하고 일행과 정산하는 PWA. 한 번 접속한 뒤에는 오프라인에서도 기록을 보고 고칠 수 있음. 파서, 정산, API 등을 확인하는 테스트 275개가 있음. 지금까지는 샘플 데이터로만 확인했고, 실제 영수증 인식률은 아직 재지 않음.",
     github: "https://github.com/parksungyun0411/reshi",
     color: "#ea580c",
     stack: ["TypeScript", "Next.js", "React", "Tailwind CSS", "Dexie (IndexedDB)", "Service Worker", "Vitest", "GitHub Actions", "Google Cloud Vision · Translation (실제 키로 미검증)"],
     metrics: [
-      { label: "자동 테스트", value: "266개 통과" },
+      { label: "자동 테스트", value: "275개 통과" },
       { label: "샘플 영수증", value: "5종 (만들어 넣은 데이터)" },
     ],
     body: [
@@ -747,7 +748,7 @@ export const projects: Project[] = [
     color: "#65a30d",
     stack: ["HTML", "JavaScript", "SheetJS", "Node.js test runner", "Vitest", "GitHub Actions", "GitHub Pages", "Cloudflare Workers (미배포)", "Claude API (실제 키로 미검증)"],
     metrics: [
-      { label: "자동 테스트", value: "정적 도구 90개 · Worker 38개 통과" },
+      { label: "자동 테스트", value: "정적 도구 104개 · Worker 38개 통과" },
       { label: "환급금 계산(정기형) 대조", value: "고시 예시 120개 회차와 일치" },
     ],
     body: [
