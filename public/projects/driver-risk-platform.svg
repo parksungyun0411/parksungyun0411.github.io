@@ -28,5 +28,4 @@
     <path d="M24 0 L48 9 V30 C48 47 37 58 24 64 C11 58 0 47 0 30 V9 Z" fill="#ffffff" stroke="#dc2626" stroke-width="2.5" stroke-linejoin="round"/>
     <path d="M14 31 L22 39 L35 23" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="40" y="178" font-family="ui-monospace, monospace" font-size="11" fill="#991b1b" opacity="0.7">1 PC</text>
 </svg>
