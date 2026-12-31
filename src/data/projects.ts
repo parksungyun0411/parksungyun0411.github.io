@@ -756,7 +756,7 @@ export const projects: Project[] = [
     color: "#65a30d",
     stack: ["HTML", "JavaScript", "SheetJS", "Node.js test runner", "Vitest", "GitHub Actions", "GitHub Pages", "Cloudflare Workers (미배포)", "Claude API (실제 키로 미검증)"],
     metrics: [
-      { label: "자동 테스트", value: "정적 도구 161개 · Worker 45개 통과" },
+      { label: "자동 테스트", value: "정적 도구 163개 · Worker 45개 통과" },
       { label: "환급금 계산(정기형) 대조", value: "고시 예시 120개 회차와 일치" },
     ],
     body: [
